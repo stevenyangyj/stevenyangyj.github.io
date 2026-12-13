@@ -1,0 +1,26 @@
+<div class="home-contact">
+  <span id="obf-email" data-user="{{ site.author.email | split: '@' | first }}" data-domain="{{ site.author.email | split: '@' | last }}"></span>
+  <noscript>{{ site.author.email | replace: '@', ' [at] ' }}</noscript>
+  <button type="button" id="copy-email" aria-label="Copy email address" hidden>Copy</button>
+</div>
+<script>
+(function () {
+  var field = document.getElementById('obf-email');
+  var address = field.dataset.user + '@' + field.dataset.domain;
+  var link = document.createElement('a');
+  link.href = 'mailto:' + address;
+  link.textContent = address;
+  field.appendChild(link);
+  if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+  var button = document.getElementById('copy-email');
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    navigator.clipboard.writeText(address).then(function () {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+    }, function () {
+      window.getSelection().selectAllChildren(link);
+    });
+  });
+})();
+</script>

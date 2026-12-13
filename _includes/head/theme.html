@@ -1,0 +1,38 @@
+<meta name="theme-color" content="#111a21">
+<script>
+(function () {
+  var key = 'site-theme';
+  var root = document.documentElement;
+  var color = document.querySelector('meta[name="theme-color"]');
+  var button;
+
+  function apply(value) {
+    var theme = value === 'light' ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    color.content = theme === 'dark' ? '#111a21' : '#ffffff';
+    if (button) {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+  }
+
+  try {
+    apply(localStorage.getItem(key));
+  } catch (error) {
+    apply('dark');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    button = document.querySelector('.theme-toggle');
+    if (!button) return;
+    apply(root.dataset.theme);
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      try { localStorage.setItem(key, root.dataset.theme); } catch (error) {}
+    });
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key === key || event.key === null) apply(event.newValue);
+  });
+})();
+</script>

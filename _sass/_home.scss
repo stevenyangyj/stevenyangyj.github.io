@@ -1,0 +1,206 @@
+.homepage {
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: #262f35;
+
+  .masthead__inner-wrap, .home {
+    max-width: 1090px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .masthead__menu a {
+    font: 700 18px/1.6 -apple-system, BlinkMacSystemFont, sans-serif;
+    color: inherit;
+  }
+
+  .home {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 60px;
+    margin: 48px auto;
+  }
+}
+
+.home {
+  a, summary {
+    text-decoration: none;
+    color: #14687b;
+  }
+  a:hover { text-decoration: underline; }
+  p a { font-weight: 500; }
+  .affiliation { white-space: nowrap; }
+  h1, h2, h3 { font-family: inherit; font-weight: 700; }
+  h2 { margin: 32px 0 12px; font-size: 24px; letter-spacing: -.45px; }
+  details { margin-top: 12px; }
+  summary { font-size: 14px; cursor: pointer; }
+  details p, .home-content > p { margin: 14px 0 0; }
+  .home-content > p:first-child { margin: 0; }
+  .research > p { font-size: 15px; margin: 0 0 16px; }
+}
+
+.home-profile {
+  font-size: 15px;
+  color: #56626b;
+  img {
+    display: block;
+    width: 164px;
+    height: 164px;
+    object-fit: cover;
+    object-position: center 58%;
+    border-radius: 50%;
+    margin-bottom: 22px;
+  }
+  h1 { color: #263339; font-size: 20px; margin: 0; line-height: 1.6; }
+  nav { display: grid; gap: 8px; margin-top: 22px; }
+}
+
+.home-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+
+  button {
+    background: transparent;
+    color: #156678;
+    border: 1px solid #bdd6da;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font: inherit;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .homepage {
+    font-size: 16px;
+    line-height: 1.5;
+    padding-top: 58px;
+    .masthead { height: 58px; }
+    .masthead__inner-wrap, .home { padding: 0 20px; }
+    .masthead__menu a { font-size: 16px; }
+    .home { display: block; margin: 22px auto; }
+  }
+  .home-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    img { width: 72px; height: 72px; margin: 0; }
+    nav { display: none; }
+  }
+  .home h2 { font-size: 21px; margin-top: 24px; }
+  .home-contact { margin-top: 13px; font-size: 14px; }
+  .home details p, .home .home-content > p { margin-top: 10px; }
+}
+
+.news-scroll {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid #dfe7ea;
+  border-radius: 7px;
+  padding: 0 1em;
+  margin-bottom: 1.5em;
+}
+.news-scroll:focus-visible {
+  outline: 2px solid #4a7c8f;
+  outline-offset: 2px;
+}
+.news-scroll ul {
+  padding: 0;
+  margin: 0;
+}
+.news-scroll li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1em;
+  margin: 0;
+  padding: .8em 0;
+  font-size: .92em;
+  line-height: 1.5;
+}
+.news-scroll li + li {
+  border-top: 1px solid #edf1f2;
+}
+.news-scroll time {
+  color: #406473;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .news-scroll li {
+    grid-template-columns: 1fr;
+    gap: .25em;
+  }
+}
+
+.research {
+  scroll-margin-top: 5rem;
+}
+.research-item {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 1.3em;
+  align-items: center;
+  padding: 1.2em 0;
+  border-top: 1px solid #dfe7ea;
+}
+.research-item h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.05em;
+  line-height: 1.35;
+}
+.research-item p {
+  margin: .45em 0 .6em;
+  font-size: .88em;
+  line-height: 1.5;
+  color: #505d62;
+}
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5em 1.1em;
+  font-size: .87em;
+  font-weight: 600;
+}
+.research-links strong {
+  background: #edf5f6;
+  color: #305f70;
+  padding: .12em .55em;
+  border-radius: 4px;
+  font-size: .9em;
+}
+.research-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: white;
+  border: 1px solid #dfe7ea;
+  border-radius: 7px;
+  padding: .32em;
+  cursor: zoom-in;
+}
+.research-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .research-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .9em;
+  }
+  .research-thumb {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+  }
+}

@@ -1,0 +1,167 @@
+.masthead__inner-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-block: 0;
+}
+
+.masthead__menu {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.masthead__menu .greedy-nav {
+  flex: 1;
+  min-width: 0;
+}
+
+.masthead__menu-item--lg:only-child {
+  padding-right: 0;
+}
+
+.theme-toggle:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #325869;
+  background: transparent;
+  border: 1px solid #d7e3e8;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.theme-toggle:hover:not([hidden]) {
+  background: #ecf4f6;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: inline;
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --canvas: #111a21;
+    --panel: #19262f;
+    --rule: #31434d;
+    --ink: #e5edf1;
+    --muted: #b8c8d1;
+    --accent: #86d3df;
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  [data-theme="dark"] {
+    body,
+    .masthead,
+    .greedy-nav {
+      background: var(--canvas);
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+
+    a,
+    .home summary,
+    .news-scroll time {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: #c5f6ff;
+    }
+
+    .greedy-nav a,
+    .social-icons .fa,
+    .social-icons .fa-github,
+    .home-profile h1 {
+      color: var(--ink);
+    }
+
+    .theme-toggle:not([hidden]) {
+      color: #ffda91;
+      border-color: #425561;
+    }
+
+    .theme-toggle:hover,
+    .page__footer,
+    .hidden-links {
+      background: var(--panel);
+      border-color: var(--rule);
+    }
+
+    .author__urls {
+      background: var(--canvas);
+      border-color: var(--rule);
+    }
+
+    .author__urls:before {
+      border-bottom-color: var(--rule);
+    }
+
+    .author__urls:after {
+      border-bottom-color: var(--canvas);
+    }
+
+    .author__urls-wrapper .btn {
+      background: var(--panel);
+      color: var(--ink) !important;
+      border-color: var(--rule) !important;
+    }
+
+    .home-contact button {
+      background: var(--panel);
+      color: var(--accent);
+      border-color: #49606f;
+    }
+
+    .page__footer,
+    .page__meta,
+    .archive__subtitle,
+    .home-profile,
+    .research-item p {
+      color: var(--muted);
+    }
+
+    .research-item,
+    .news-scroll,
+    .news-scroll li + li {
+      border-color: var(--rule);
+    }
+
+    .research-links strong {
+      color: #ace4eb;
+      background: #203e48;
+    }
+
+    /* Dim the white figure backgrounds without inverting the charts. */
+    .research-thumb {
+      border-color: transparent;
+      filter: brightness(.9);
+    }
+
+    .research-thumb:hover,
+    .research-thumb:focus-visible {
+      filter: none;
+    }
+  }
+}
+
+@media print {
+  .theme-toggle:not([hidden]) {
+    display: none;
+  }
+}

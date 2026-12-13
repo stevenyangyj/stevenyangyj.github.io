@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+<main class="home">
+  <aside class="home-profile">
+    <img src="{{ site.baseurl }}/images/profile-home.webp" alt="{{ site.author.name }}" width="164" height="164">
+    <div>
+      <h1>{{ site.author.name }}</h1>
+      Tsinghua KEG · Z.ai<br>Beijing, China
+    </div>
+    <nav aria-label="Research profiles">
+      <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+      <a href="{{ site.author.orcid | replace: 'http:', 'https:' }}">ORCID ↗</a>
+      <a href="https://x.com/{{ site.author.twitter }}">X ↗</a>
+    </nav>
+  </aside>
+  <div class="home-content">
+    {{ content }}
+  </div>
+</main>

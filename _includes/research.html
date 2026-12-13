@@ -1,0 +1,30 @@
+{% for group in site.data.research %}
+<section class="research" id="{{ group.title | downcase | replace: ' ', '-' }}">
+  <h2>{{ group.title }}</h2>
+  {% if group.title == 'Selected Papers' %}
+  <p>Other papers can be found on my <a href="{{ site.author.googlescholar | escape }}">Google Scholar page</a>.</p>
+  {% endif %}
+  {% for item in group.items %}
+  {% assign image_path = site.baseurl | append: '/images/research/' | append: item.image %}
+  <article class="research-item">
+    <a class="research-thumb image-popup" href="{{ image_path }}.webp" aria-label="Enlarge figure for {{ item.title | escape }}">
+      <img src="{{ image_path }}-thumb.webp" alt="{{ item.alt | escape }}" loading="lazy" decoding="async">
+    </a>
+    <div>
+      <h3>{{ item.title | escape }}</h3>
+      {% if item.authors %}
+      <p>{{ item.authors | escape | replace: 'Yijun Yang', '<strong>Yijun Yang</strong>' }}</p>
+      {% else %}
+      <p>{{ item.description | escape }}</p>
+      {% endif %}
+      <div class="research-links">
+        {% if item.venue %}<strong>{{ item.venue }}</strong>{% endif %}
+        {% for link in item.links %}
+        <a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}

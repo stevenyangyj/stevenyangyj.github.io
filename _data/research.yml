@@ -1,0 +1,66 @@
+# Each image uses images/research/<image>-thumb.webp and <image>.webp.
+- title: Project Contributions
+  items:
+    - title: GLM Series
+      image: glm
+      alt: GLM-5.3 and GLM-5.2 benchmark results from the GLM-5.3 release
+      description: I’ve worked extensively on GLM post-training, including supervised fine-tuning, reinforcement learning, and on-policy distillation.
+      links:
+        GLM-5.4: https://z.ai/blog/glm-5.4
+        GLM-5.3: https://z.ai/blog/glm-5.3
+        GLM-5.2: https://z.ai/blog/glm-5.2
+
+    - title: slime
+      image: slime
+      alt: How slime coordinates rollouts with SGLang and training with Megatron
+      description: I’ve been closely involved in developing slime’s reinforcement learning infrastructure for LLM post-training.
+      links:
+        GitHub: https://github.com/THUDM/slime
+        Documentation: https://thudm.github.io/slime/
+
+- title: Selected Papers
+  items:
+    - title: "GTR-Turbo: Merged Checkpoint is Secretly a Free Teacher for Agentic VLM Training"
+      image: turbo # Figure 3a
+      alt: GTR-Turbo training with supervised guidance from a merged teacher
+      authors: Tong Wei, Yijun Yang, Changhao Zhang, Junliang Xing, Yuanchun Shi, Zongqing Lu, and Deheng Ye
+      venue: CVPR 2026
+      links:
+        PDF: https://arxiv.org/pdf/2512.13043
+        Code: https://github.com/weit123/GTR-Turbo
+
+    - title: "GTR: Guided Thought Reinforcement Prevents Thought Collapse in RL-based VLM Agent Training"
+      image: gtr # Figure 3
+      alt: GTR combines thought correction and reinforcement learning for a vision-language agent
+      authors: Tong Wei, Yijun Yang, Junliang Xing, Yuanchun Shi, Zongqing Lu, and Deheng Ye
+      venue: ICCV 2025
+      links:
+        PDF: https://arxiv.org/pdf/2503.08525
+        Code: https://github.com/weit123/GTR
+
+    - title: Embodied Multi-Modal Agent trained by an LLM from a Parallel TextWorld
+      image: emma # Emma-Alfworld/assets/agent_architecture.png
+      alt: EMMA learns from a language model in a parallel text environment
+      authors: Yijun Yang, Tianyi Zhou, Kanxue Li, Dapeng Tao, Lusong Li, Li Shen, Xiaodong He, Jing Jiang, and Yuhui Shi
+      venue: CVPR 2024
+      links:
+        PDF: https://arxiv.org/pdf/2311.16714
+        Code: https://github.com/stevenyangyj/Emma-Alfworld
+
+    - title: Continual Task Allocation in Meta-Policy Network via Sparse Prompting
+      image: cotasp # Figure 1
+      alt: CoTASP selects a subnetwork with a sparse prompt for a robotic manipulation task
+      authors: Yijun Yang, Tianyi Zhou, Jing Jiang, Guodong Long, and Yuhui Shi
+      venue: ICML 2023
+      links:
+        PDF: https://arxiv.org/pdf/2305.18444
+        Code: https://github.com/stevenyangyj/CoTASP
+
+    - title: Pareto Policy Pool for Model-based Offline Reinforcement Learning
+      image: p3 # Example from assets/p3_iclr2022_poster.pdf
+      alt: Example policies and their locomotion trajectories on the Pareto front
+      authors: Yijun Yang, Jing Jiang, Tianyi Zhou, Jie Ma, and Yuhui Shi
+      venue: ICLR 2022
+      links:
+        PDF: https://openreview.net/pdf?id=OqcZu8JIIzS
+        Code: https://github.com/stevenyangyj/P3
